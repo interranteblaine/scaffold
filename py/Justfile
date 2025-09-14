@@ -1,0 +1,19 @@
+# Setup venv + install deps
+init:
+    uv venv && uv sync
+
+# Run local FastAPI server
+dev:
+    uv run uvicorn app.main:app --reload --port 8000
+
+# Run tests
+test:
+    uv run pytest -q
+
+# Lint only
+check:
+    uv run ruff check .
+
+# Auto-format code
+fmt:
+    uv run ruff format .
